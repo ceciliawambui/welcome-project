@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}
+Welcome App| Blogs Page
+
+{% endblock %}
+{% block content %}
+<ul>
+    {% for post in posts %}
+    {% if post.image %}
+    <img src="{{post.image.url}}" alt="A Random Image" width="400px">
+    {% endif %}
+    <li class="text-3xl">{{post.title}}</li>
+
+    <li>{{post.content}}</li>
+    <li>Published on: {{post.published_date}}</li>
+    {% endfor %}
+</ul>
+
+
+{% endblock %}
